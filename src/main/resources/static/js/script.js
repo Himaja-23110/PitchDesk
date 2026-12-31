@@ -1,4 +1,3 @@
-
 async function loadProposals() {
 
     const table = document.getElementById('proposalList');
