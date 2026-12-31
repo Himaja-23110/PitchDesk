@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitchDesk | Proposal Manager</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h2>PitchDesk</h2>
+    </header>
+
+    <div class="container">
+
+        <div class="top">
+            <div>
+                <h1>Proposal Dashboard</h1>
+                <p>Manage all your client proposals in one place.</p>
+            </div>
+
+            <button id="refreshBtn">Refresh Proposals</button>
+        </div>
+
+        <div class="card">
+            <h3>Your Proposals</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Project</th>
+                        <th>Budget</th>
+                        <th>Delivery</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="proposalList"></tbody>
+            </table>
+
+            <p id="message">Loading proposals...</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
