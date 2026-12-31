@@ -1,149 +1,95 @@
+package com.pitchdesk.entity;
 
-async function loadProposals() {
-    const table = document.getElementById('proposalList');
-    const message = document.getElementById('message');
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
-    try {
-        const response = await fetch('/api/proposals');
+@Entity
+@Table(name = "proposals")
+public class Proposal {
 
-        if (!response.ok) throw new Error('Unable to load proposals');
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-        const proposals = await response.json();
-        table.innerHTML = '';
+    private String clientName;
 
-        if (proposals.length === 0) {
-            message.textContent = 'No proposals found.';
-            return;
-        }
+    private String projectTitle;
 
-        message.textContent = proposals.length + ' proposal(s) found.';
+    @Column(length = 2000)
+    private String description;
 
-        proposals.forEach(p => {
-            const row = document.createElement('tr');
+    private double budget;
 
-            [p.clientName, p.projectTitle, '₹' + p.budget,
-                p.deliveryDays + ' days'].forEach(value => {
-                const cell = document.createElement('td');
-                cell.textContent = value ?? '';
-                row.appendChild(cell);
-            });
+    private int deliveryDays;
 
-            const statusCell = document.createElement('td');
-            const status = document.createElement('span');
-            status.className = 'status';
-            status.textContent = p.status;
-            statusCell.appendChild(status);
-            row.appendChild(statusCell);
+    private String status = "DRAFT";
 
-            const actionCell = document.createElement('td');
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-            const editButton = document.createElement('button');
-            editButton.textContent = 'Edit';
-            editButton.onclick = () => editProposal(p.id);
-
-            const deleteButton = document.createElement('button');
-            deleteButton.textContent = 'Delete';
-            deleteButton.style.background = '#e74c3c';
-            deleteButton.onclick = () => deleteProposal(p.id);
-
-            actionCell.append(editButton, deleteButton);
-            row.appendChild(actionCell);
-            table.appendChild(row);
-        });
-
-    } catch (error) {
-        message.textContent = 'Error loading proposals.';
-        console.error(error);
-    }
-}
-
-// Create proposal
-async function createProposal(event) {
-    event.preventDefault();
-
-    const proposal = {
-        clientName: document.getElementById('clientName').value.trim(),
-        projectTitle: document.getElementById('projectName').value.trim(),
-        description: document.getElementById('description').value.trim(),
-        budget: Number(document.getElementById('budget').value),
-        deliveryDays: Number(document.getElementById('deliveryDays').value),
-        status: document.getElementById('status').value
-    };
-
-    try {
-        const response = await fetch('/api/proposals', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(proposal)
-        });
-
-        if (!response.ok) throw new Error('Save failed');
-
-        document.getElementById('createProposalForm').reset();
-        document.getElementById('proposalForm').style.display = 'none';
-
-        alert('Proposal created successfully!');
-        loadProposals();
-
-    } catch (error) {
-        alert('Unable to create proposal. Please try again.');
-        console.error(error);
-    }
-}
-
-async function editProposal(id) {
-    const response = await fetch('/api/proposals/' + id);
-    if (!response.ok) return alert('Unable to fetch proposal.');
-
-    const p = await response.json();
-    const budget = prompt('Enter new budget:', p.budget);
-
-    if (budget === null) return;
-
-    if (budget.trim() === '' || !Number.isFinite(Number(budget)) || Number(budget) < 0) {
-        alert('Please enter a valid budget.');
-        return;
+    public Proposal() {
     }
 
-    const updated = {
-        clientName: p.clientName,
-        projectTitle: p.projectTitle,
-        description: p.description,
-        budget: Number(budget),
-        deliveryDays: p.deliveryDays,
-        status: p.status
-    };
+    public Long getId() {
+        return id;
+    }
 
-    const updateResponse = await fetch('/api/proposals/' + id, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated)
-    });
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    if (updateResponse.ok) loadProposals();
-    else alert('Unable to update proposal.');
+    public String getClientName() {
+        return clientName;
+    }
+
+    public void setClientName(String clientName) {
+        this.clientName = clientName;
+    }
+
+    public String getProjectTitle() {
+        return projectTitle;
+    }
+
+    public void setProjectTitle(String projectTitle) {
+        this.projectTitle = projectTitle;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public double getBudget() {
+        return budget;
+    }
+
+    public void setBudget(double budget) {
+        this.budget = budget;
+    }
+
+    public int getDeliveryDays() {
+        return deliveryDays;
+    }
+
+    public void setDeliveryDays(int deliveryDays) {
+        this.deliveryDays = deliveryDays;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 }
-
-async function deleteProposal(id) {
-    if (!confirm('Are you sure you want to delete this proposal?')) return;
-
-    const response = await fetch('/api/proposals/' + id, {
-        method: 'DELETE'
-    });
-
-    if (response.ok) loadProposals();
-    else alert('Unable to delete proposal.');
-}
-
-document.getElementById('refreshBtn').addEventListener('click', loadProposals);
-document.getElementById('createBtn').addEventListener('click', () => {
-    document.getElementById('proposalForm').style.display = 'block';
-});
-
-document.getElementById('cancelBtn').addEventListener('click', () => {
-    document.getElementById('proposalForm').style.display = 'none';
-});
-
-document.getElementById('createProposalForm').addEventListener('submit', createProposal);
-
-loadProposals();
