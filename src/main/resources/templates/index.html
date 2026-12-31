@@ -1,54 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PitchDesk | Proposal Manager</title>
+
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/script.js" defer></script>
 </head>
 <body>
+
     <header>
         <h2>PitchDesk</h2>
     </header>
 
     <div class="container">
+
         <div class="top">
             <div>
                 <h1>Proposal Dashboard</h1>
                 <p>Manage all your client proposals in one place.</p>
             </div>
-            <div>
-                <button id="createBtn">+ Create Proposal</button>
-                <button id="refreshBtn">Refresh Proposals</button>
-            </div>
-        </div>
 
-        <div class="card" id="proposalForm" style="display:none;">
-            <h3>Create New Proposal</h3>
-
-            <form id="createProposalForm">
-                <input id="clientName" placeholder="Client Name" required>
-                <input id="projectName" placeholder="Project Name" required>
-                <textarea id="description" placeholder="Proposal Description" required></textarea>
-                <input id="budget" type="number" placeholder="Budget" required>
-                <input id="deliveryDays" type="number" placeholder="Delivery Days" required>
-
-                <select id="status">
-                    <option value="DRAFT">DRAFT</option>
-                    <option value="SENT">SENT</option>
-                    <option value="ACCEPTED">ACCEPTED</option>
-                    <option value="REJECTED">REJECTED</option>
-                </select>
-
-                <button type="submit">Save Proposal</button>
-                <button type="button" id="cancelBtn">Cancel</button>
-            </form>
+            <button id="refreshBtn">Refresh Proposals</button>
         </div>
 
         <div class="card">
             <h3>Your Proposals</h3>
+
             <table>
                 <thead>
                     <tr>
@@ -60,10 +39,14 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
+
                 <tbody id="proposalList"></tbody>
             </table>
+
             <p id="message">Loading proposals...</p>
         </div>
+
     </div>
+
 </body>
 </html>
